@@ -1,0 +1,2 @@
+import {diffRows} from '../../lib/diff';
+export default function DiffViewer({diff}:{diff:string}){return <div className="diff" aria-label="Test changes">{diffRows(diff).map((row,index)=>row.type==='hunk'?<div className="diff-hunk" key={index}>{row.line}</div>:row.type==='header'?<div className="diff-header" key={index}>{row.line}</div>:<div className={`diff-row ${row.type}`} key={index}><span className="gutter" aria-hidden="true">{row.old ?? ''}</span><span className="gutter" aria-hidden="true">{row.current ?? ''}</span><code>{row.line}</code></div>)}</div>;}

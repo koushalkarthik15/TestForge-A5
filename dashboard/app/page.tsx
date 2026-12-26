@@ -1,0 +1,7 @@
+'use client';
+import {useEffect,useState} from 'react';
+import Link from 'next/link';
+import {api} from '../lib/api';
+import {list,str,type Row} from '../lib/data';
+import ModeBadge from '../components/shared/ModeBadge';
+export default function RunList(){const [runs,setRuns]=useState<Row[]|null>(null);const [error,setError]=useState('');const [retry,setRetry]=useState(0);useEffect(()=>{const controller=new AbortController();api('/runs',{signal:controller.signal}).then(r=>setRuns(list(r.data))).catch(e=>{if(!controller.signal.aborted)setError(String(e));});return()=>controller.abort();},[retry]);return <main className="run-list"><header><h1>TestForge</h1><Link href="/about">Method and limits</Link></header><p className="muted">Choose stored evidence to explore the run, function stories and comparisons.</p>{error?<section className="alert" role="alert"><h2>Unable to load stored evidence</h2><p>{error}</p><button onClick={()=>{setError('');setRetry(v=>v+1);}}>Retry</button></section>:runs===null?<p role="status">Loading stored runs</p>:runs.length?runs.map(run=><section className="card" key={str(run.run_id)}><header><Link href={`/runs/${encodeURIComponent(str(run.run_id))}`}>{str(run.method) || 'Stored run'} · {str(run.run_id).slice(0,8)}</Link><ModeBadge mode={run.mode}/></header><p className="mono muted">{str(run.run_id)}</p></section>):<p>No stored runs. Configure the local API with a run directory.</p>}</main>;}

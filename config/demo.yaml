@@ -1,0 +1,3 @@
+# Explicit three-target recording budget; generation/acceptance thresholds unchanged.
+max_total_tokens: 48000
+max_llm_calls: 24

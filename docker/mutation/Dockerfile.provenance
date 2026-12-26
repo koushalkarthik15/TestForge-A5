@@ -1,0 +1,5 @@
+ARG BASE_IMAGE=testforge-mutation:cosmic-ray-8.7.0
+FROM ${BASE_IMAGE}
+USER root
+COPY wrapper.py /opt/testforge/wrapper.py
+USER 10001:10001

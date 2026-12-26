@@ -1,0 +1,42 @@
+{
+  "schema_v": 1,
+  "request": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "role": "writer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "You are TestForge's Writer. Return ONLY a JSON object, no fences or prose. Write one small pytest boundary test with at most three assertions. test_code must be one Python source STRING, never a list. Use the exact import path and only available fixtures. Do not change source or existing tests. Assertions need exact line numbers in test_code, declared basis (docstring/type_hint/call_site/none) and a short note. Do not invent a specification. Mark unsupported expected values with basis none. Avoid services and side effects. A source-bug suspicion is a hypothesis, not permission to change code.\n{\"$defs\": {\"AssertionBasis\": {\"additionalProperties\": false, \"description\": \"One assertion's declared source basis.\", \"properties\": {\"basis\": {\"enum\": [\"docstring\", \"type_hint\", \"call_site\", \"none\"], \"title\": \"Basis\", \"type\": \"string\"}, \"line\": {\"minimum\": 1, \"title\": \"Line\", \"type\": \"integer\"}, \"note\": {\"title\": \"Note\", \"type\": \"string\"}}, \"required\": [\"line\", \"basis\", \"note\"], \"title\": \"AssertionBasis\", \"type\": \"object\"}}, \"additionalProperties\": false, \"description\": \"Untrusted candidate source and assertion metadata, never executable on parsing.\", \"properties\": {\"assertions\": {\"items\": {\"$ref\": \"#/$defs/AssertionBasis\"}, \"title\": \"Assertions\", \"type\": \"array\"}, \"test_code\": {\"minLength\": 1, \"title\": \"Test Code\", \"type\": \"string\"}}, \"required\": [\"test_code\", \"assertions\"], \"title\": \"WriterResponse\", \"type\": \"object\"}\nFUNCTION SOURCE\ndef tax_amount(amount: float, rate: float) -> float:\n    \"Return nonnegative tax rounded to cents.\"\n    taxable = max(0, amount)\n    tax = taxable * max(0, rate)\n    return round(tax, 2)\n\nSIGNATURE\ntax_amount(amount: float, rate: float) -> float\nDOCSTRING\nReturn nonnegative tax rounded to cents.\n\nIMPORTS AND PATH\n\nImport path: demo.pricing.tax_amount\nfrom demo.pricing import tax_amount\n\nCALL SITES\ntests/test_baseline.py:34\npricing.tax_amount(100, 0.2)\nSTYLE EXAMPLE\ndef test_normalize_name():\n    assert text.normalize_name(' ALICE ') == 'alice'\nAVAILABLE FIXTURES\n"
+      }
+    ],
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 2048,
+      "seed": 0,
+      "reasoning_effort": "low"
+    },
+    "sample_index": 0
+  },
+  "provenance": "real-provider",
+  "response": {
+    "content": "{\"test_code\":\"from demo.pricing import tax_amount\\n\\ndef test_tax_amount_boundary():\\n    # negative amount should yield zero tax\\n    assert tax_amount(-5, 0.1) == 0\\n    # negative rate should yield zero tax\\n    assert tax_amount(10, -0.2) == 0\",\"assertions\":[{\"line\":5,\"basis\":\"docstring\",\"note\":\"negative amount yields zero tax\"},{\"line\":7,\"basis\":\"docstring\",\"note\":\"negative rate yields zero tax\"}]}",
+    "model": "openai/gpt-oss-120b",
+    "input_tokens": 603,
+    "output_tokens": 430,
+    "estimated": false,
+    "latency_seconds": 1.2142596769990632,
+    "finish_reason": "stop",
+    "model_version": "fp_c15aa9c1b7",
+    "cache_hit": false,
+    "network_calls": 1,
+    "transport_attempts": [
+      {
+        "retry": 0,
+        "status": 200,
+        "latency_seconds": 1.2142596769990632
+      }
+    ]
+  },
+  "integrity": "ae3b1d43c705494260495d0de0819cd00c5bc30f60235deaccf52e53613b3d93"
+}

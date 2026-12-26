@@ -1,0 +1,9 @@
+recursive-include docker/mutation *
+recursive-include demo_repo/demo *.py
+include demo_repo/tests/test_baseline.py
+include tests/mutation/test_container_contract.py
+include tests/mutation/test_optional_container.py
+include docs/verification/cosmic-ray-enablement.json
+include docs/verification/mutmut-enablement.json
+include docs/verification/inhouse-enablement.json
+include demo_repo/pyproject.toml

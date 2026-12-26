@@ -1,0 +1,70 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage*
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Node / Next.js / Playwright
+node_modules/
+.next/
+dashboard/.next-*/
+dashboard/next-env.d.ts
+dashboard/test-results/
+dashboard/playwright-report/
+*.tsbuildinfo
+
+# OS / transfer metadata
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Local agent/tool directories
+.agents/
+.aws/
+.codex/
+
+# Disposable tool-spike environments
+.spikes/
+
+# Generated nested test fixture; preserved as reproducible tarball
+demo_repo/
+
+# WSL-local dashboard runtime
+.tools/
+
+# Run outputs, evidence, caches & local artifacts
+artifacts/
+
+# Deliverables, presentations, reports & design mockups
+deliverables/
+function_page_mockup_light.html
+
+# Documentation (keep only README.md and files required by code, tests & packaging)
+docs/*
+!docs/EVENTS.md
+!docs/verification/
+docs/verification/*
+!docs/verification/cosmic-ray-enablement.json
+!docs/verification/mutmut-enablement.json
+!docs/verification/inhouse-enablement.json
+!docs/schemas/
+docs/schemas/*
+!docs/schemas/event-v1.json
+!docs/schemas/event-v4.json
+!docs/schemas/function-state-v5.json
+*.md
+!README.md
+!docs/EVENTS.md

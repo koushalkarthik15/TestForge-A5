@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "Counters": {
+      "additionalProperties": false,
+      "description": "Measured usage; these counters make no research claim.",
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mutation_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Mutation Seconds",
+          "type": "number"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "wall_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Wall Seconds",
+          "type": "number"
+        }
+      },
+      "title": "Counters",
+      "type": "object"
+    },
+    "EventType": {
+      "description": "Event vocabulary from specification section 7.3.",
+      "enum": [
+        "RUN_STARTED",
+        "BASELINE_COMPLETED",
+        "PREFLIGHT_OK",
+        "FUNCTION_INDEXED",
+        "RISK_COMPUTED",
+        "TARGETS_SELECTED",
+        "ATTEMPT_STARTED",
+        "LLM_CALL",
+        "SAFETY_CHECKED",
+        "TEST_EXECUTED",
+        "FAILURE_CLASSIFIED",
+        "AUTOFIX_APPLIED",
+        "CRITIC_DIAGNOSED",
+        "VALIDITY_CHECKED",
+        "GAIN_MEASURED",
+        "TEST_ACCEPTED",
+        "TEST_REJECTED",
+        "MUTATION_COMPLETED",
+        "FUNCTION_FINISHED",
+        "ESCALATED",
+        "ASSUMPTION_VIOLATED",
+        "INVARIANT_CHECKED",
+        "RUN_FINISHED"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "ReasonCode": {
+      "description": "Stable decision vocabulary; additions require docs and tests.",
+      "enum": [
+        "SKIP_TRIVIAL",
+        "SKIP_ASYNC",
+        "SKIP_LOW_TESTABILITY",
+        "SKIP_BASELINE_FAILING",
+        "SKIP_TEST_CODE",
+        "SKIP_COMPLEX_SETUP",
+        "SKIP_GLOBAL_STATE",
+        "SKIP_BUDGET",
+        "FAIL_SYNTAX",
+        "FAIL_COLLECTION",
+        "FAIL_IMPORT_LOCAL",
+        "FAIL_IMPORT_THIRD_PARTY",
+        "FAIL_FIXTURE",
+        "FAIL_SOURCE_EXCEPTION",
+        "FAIL_ASSERTION_MISMATCH",
+        "FAIL_TIMEOUT",
+        "FAIL_UNKNOWN",
+        "SAFETY_BLOCK",
+        "ACCEPT_MARGINAL_GAIN",
+        "REJECT_NO_GAIN",
+        "REJECT_FLAKY",
+        "REJECT_INVALID",
+        "STOP_TARGET_MET",
+        "STOP_PLATEAU",
+        "STOP_REPETITION",
+        "ESCALATE_RETRY_CAP",
+        "ESCALATE_POSSIBLE_SOURCE_BUG",
+        "ESCALATE_ENVIRONMENT"
+      ],
+      "title": "ReasonCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Persisted envelope; every decision must carry a registered reason.",
+  "properties": {
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempt Id"
+    },
+    "config_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "counters": {
+      "$ref": "#/$defs/Counters"
+    },
+    "decision": {
+      "default": "",
+      "title": "Decision",
+      "type": "string"
+    },
+    "duration_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "event": {
+      "$ref": "#/$defs/EventType"
+    },
+    "evidence": {
+      "items": {
+        "pattern": "^artifact:[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "function_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Function Id"
+    },
+    "node": {
+      "minLength": 1,
+      "title": "Node",
+      "type": "string"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReasonCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_v": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema V",
+      "type": "integer"
+    },
+    "tool_sha": {
+      "minLength": 1,
+      "title": "Tool Sha",
+      "type": "string"
+    },
+    "ts": {
+      "format": "date-time",
+      "title": "Ts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "node",
+    "event",
+    "ts",
+    "config_hash",
+    "tool_sha"
+  ],
+  "title": "Event",
+  "type": "object"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "testforge-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "test:frontend": "playwright test --config playwright.frontend.config.ts"
+  },
+  "dependencies": {
+    "antd": "6.6.8",
+    "lucide-react": "1.67.0",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.4.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25"
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "$defs": {
+    "AssertionBasis": {
+      "additionalProperties": false,
+      "description": "One assertion's declared source basis.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "docstring",
+            "type_hint",
+            "call_site",
+            "none"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "basis",
+        "note"
+      ],
+      "title": "AssertionBasis",
+      "type": "object"
+    },
+    "AttemptRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "autofix_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Autofix Changes",
+          "type": "array"
+        },
+        "critic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CriticResponse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FailureEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "generated_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated Path"
+        },
+        "kept": {
+          "default": false,
+          "title": "Kept",
+          "type": "boolean"
+        },
+        "label": {
+          "default": "CHARACTERISATION",
+          "enum": [
+            "SPEC_GROUNDED",
+            "CHARACTERISATION"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "new_branches": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "New Branches",
+          "type": "array"
+        },
+        "new_lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "New Lines",
+          "type": "array"
+        },
+        "new_mutants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "New Mutants",
+          "type": "array"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Hash"
+        },
+        "valid": {
+          "default": false,
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "validity_artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validity Artifact"
+        },
+        "writer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WriterResponse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "attempt_id",
+        "number"
+      ],
+      "title": "AttemptRecord",
+      "type": "object"
+    },
+    "Counters": {
+      "additionalProperties": false,
+      "description": "Measured usage; these counters make no research claim.",
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mutation_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Mutation Seconds",
+          "type": "number"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "wall_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Wall Seconds",
+          "type": "number"
+        }
+      },
+      "title": "Counters",
+      "type": "object"
+    },
+    "CriticResponse": {
+      "additionalProperties": false,
+      "description": "A diagnosis only; the Writer remains responsible for code.",
+      "properties": {
+        "diagnosis": {
+          "enum": [
+            "wrong_expected_value",
+            "missing_setup",
+            "wrong_call",
+            "weak_assertion",
+            "other"
+          ],
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "fix_instruction": {
+          "title": "Fix Instruction",
+          "type": "string"
+        },
+        "suspects_source_bug": {
+          "title": "Suspects Source Bug",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "diagnosis",
+        "evidence",
+        "fix_instruction",
+        "suspects_source_bug"
+      ],
+      "title": "CriticResponse",
+      "type": "object"
+    },
+    "FailureEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "exception_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exception Type"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "frames": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "inputs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inputs"
+        },
+        "message": {
+          "default": "",
+          "title": "Message",
+          "type": "string"
+        },
+        "missing_module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Missing Module"
+        },
+        "reason": {
+          "$ref": "#/$defs/ReasonCode"
+        },
+        "traceback": {
+          "default": "",
+          "title": "Traceback",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "reason"
+      ],
+      "title": "FailureEvidence",
+      "type": "object"
+    },
+    "FunctionCoverage": {
+      "additionalProperties": false,
+      "description": "Coverage evidence, not a claim of correctness; missing measurements stay explicit.",
+      "properties": {
+        "available": {
+          "default": true,
+          "title": "Available",
+          "type": "boolean"
+        },
+        "coverage_gap": {
+          "default": 1,
+          "title": "Coverage Gap",
+          "type": "number"
+        },
+        "covered_branches": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Covered Branches",
+          "type": "array"
+        },
+        "covered_lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Covered Lines",
+          "type": "array"
+        },
+        "mapping_scope": {
+          "default": "coverage",
+          "title": "Mapping Scope",
+          "type": "string"
+        },
+        "missing_branches": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Missing Branches",
+          "type": "array"
+        },
+        "missing_lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Missing Lines",
+          "type": "array"
+        },
+        "only_failing_tests": {
+          "default": false,
+          "title": "Only Failing Tests",
+          "type": "boolean"
+        },
+        "tests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tests",
+          "type": "array"
+        }
+      },
+      "title": "FunctionCoverage",
+      "type": "object"
+    },
+    "FunctionStatus": {
+      "description": "Processing statuses from specification section 6.2.",
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "DONE_TARGET_MET",
+        "DONE_PARTIAL",
+        "ESCALATED",
+        "SKIPPED"
+      ],
+      "title": "FunctionStatus",
+      "type": "string"
+    },
+    "Mutant": {
+      "additionalProperties": false,
+      "description": "One first-order native mutation with a stable TestForge identity.",
+      "properties": {
+        "end_line": {
+          "title": "End Line",
+          "type": "integer"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "group": {
+          "title": "Group",
+          "type": "string"
+        },
+        "mutant_key": {
+          "title": "Mutant Key",
+          "type": "string"
+        },
+        "mutated": {
+          "title": "Mutated",
+          "type": "string"
+        },
+        "native_operator": {
+          "title": "Native Operator",
+          "type": "string"
+        },
+        "occurrence": {
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "original": {
+          "title": "Original",
+          "type": "string"
+        },
+        "start_line": {
+          "title": "Start Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mutant_key",
+        "file",
+        "native_operator",
+        "occurrence",
+        "start_line",
+        "end_line",
+        "group",
+        "original",
+        "mutated"
+      ],
+      "title": "Mutant",
+      "type": "object"
+    },
+    "MutantResult": {
+      "additionalProperties": false,
+      "description": "Normalized persisted record; schema is independent of FunctionState.",
+      "properties": {
+        "backend": {
+          "title": "Backend",
+          "type": "string"
+        },
+        "backend_version": {
+          "title": "Backend Version",
+          "type": "string"
+        },
+        "diff": {
+          "title": "Diff",
+          "type": "string"
+        },
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "killed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Killed By"
+        },
+        "mutant": {
+          "$ref": "#/$defs/Mutant"
+        },
+        "native_status": {
+          "title": "Native Status",
+          "type": "string"
+        },
+        "retries": {
+          "default": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "KILLED",
+            "SURVIVED",
+            "TIMEOUT",
+            "NOT_COVERED",
+            "SUSPECTED_EQUIVALENT",
+            "UNRUN",
+            "ERROR"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "status_reason": {
+          "title": "Status Reason",
+          "type": "string"
+        },
+        "wrapper_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wrapper Exit"
+        }
+      },
+      "required": [
+        "mutant",
+        "status",
+        "status_reason",
+        "wrapper_exit",
+        "duration_s",
+        "backend",
+        "backend_version",
+        "diff",
+        "native_status"
+      ],
+      "title": "MutantResult",
+      "type": "object"
+    },
+    "MutationSnapshot": {
+      "additionalProperties": false,
+      "description": "One compatible mutant partition scoped to a recorded selected suite.",
+      "properties": {
+        "artifact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact"
+        },
+        "backend": {
+          "minLength": 1,
+          "title": "Backend",
+          "type": "string"
+        },
+        "backend_version": {
+          "minLength": 1,
+          "title": "Backend Version",
+          "type": "string"
+        },
+        "final_pass": {
+          "default": false,
+          "title": "Final Pass",
+          "type": "boolean"
+        },
+        "function_id": {
+          "title": "Function Id",
+          "type": "string"
+        },
+        "function_source_hash": {
+          "title": "Function Source Hash",
+          "type": "string"
+        },
+        "operator_policy_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator Policy Hash"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/MutantResult"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "selected_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected Keys",
+          "type": "array"
+        },
+        "selected_tests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected Tests",
+          "type": "array"
+        },
+        "source_hash": {
+          "title": "Source Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "function_id",
+        "function_source_hash",
+        "backend",
+        "backend_version",
+        "source_hash",
+        "selected_tests",
+        "selected_keys",
+        "results"
+      ],
+      "title": "MutationSnapshot",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "actuals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Actuals",
+          "type": "array"
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Basis"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected"
+        },
+        "inputs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inputs"
+        },
+        "label": {
+          "enum": [
+            "SPEC_GROUNDED",
+            "CHARACTERISATION"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "prompt_hash": {
+          "title": "Prompt Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "prompt_hash",
+        "label",
+        "category",
+        "inputs",
+        "expected",
+        "actuals",
+        "basis"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "RankedRisk": {
+      "additionalProperties": false,
+      "description": "Raw factors, percentile factors and final R0 score for explanation.",
+      "properties": {
+        "churn_available": {
+          "default": true,
+          "title": "Churn Available",
+          "type": "boolean"
+        },
+        "churn_count": {
+          "minimum": 0,
+          "title": "Churn Count",
+          "type": "integer"
+        },
+        "churn_scope": {
+          "default": "function",
+          "enum": [
+            "function",
+            "file"
+          ],
+          "title": "Churn Scope",
+          "type": "string"
+        },
+        "complexity": {
+          "minimum": 1,
+          "title": "Complexity",
+          "type": "integer"
+        },
+        "coverage_gap": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Coverage Gap",
+          "type": "number"
+        },
+        "function_id": {
+          "title": "Function Id",
+          "type": "string"
+        },
+        "low_history": {
+          "title": "Low History",
+          "type": "boolean"
+        },
+        "ranks": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Ranks",
+          "type": "object"
+        },
+        "relative_churn": {
+          "minimum": 0,
+          "title": "Relative Churn",
+          "type": "number"
+        },
+        "risk": {
+          "title": "Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "function_id",
+        "churn_count",
+        "relative_churn",
+        "complexity",
+        "coverage_gap",
+        "ranks",
+        "risk",
+        "low_history"
+      ],
+      "title": "RankedRisk",
+      "type": "object"
+    },
+    "ReasonCode": {
+      "description": "Stable decision vocabulary; additions require docs and tests.",
+      "enum": [
+        "SKIP_TRIVIAL",
+        "SKIP_ASYNC",
+        "SKIP_LOW_TESTABILITY",
+        "SKIP_BASELINE_FAILING",
+        "SKIP_TEST_CODE",
+        "SKIP_COMPLEX_SETUP",
+        "SKIP_GLOBAL_STATE",
+        "SKIP_BUDGET",
+        "FAIL_SYNTAX",
+        "FAIL_COLLECTION",
+        "FAIL_IMPORT_LOCAL",
+        "FAIL_IMPORT_THIRD_PARTY",
+        "FAIL_FIXTURE",
+        "FAIL_SOURCE_EXCEPTION",
+        "FAIL_ASSERTION_MISMATCH",
+        "FAIL_TIMEOUT",
+        "FAIL_UNKNOWN",
+        "SAFETY_WARN",
+        "SAFETY_BLOCK",
+        "ACCEPT_MARGINAL_GAIN",
+        "REJECT_NO_GAIN",
+        "REJECT_FLAKY",
+        "REJECT_INVALID",
+        "STOP_MUTATION_TARGET_MET",
+        "STOP_MUTATION_TARGET_IMPOSSIBLE",
+        "ERROR_CANARY_FAILED",
+        "ERROR_FLAKY_BASELINE",
+        "STOP_TARGET_MET",
+        "STOP_PLATEAU",
+        "STOP_REPETITION",
+        "ESCALATE_RETRY_CAP",
+        "ESCALATE_POSSIBLE_SOURCE_BUG",
+        "ESCALATE_ENVIRONMENT"
+      ],
+      "title": "ReasonCode",
+      "type": "string"
+    },
+    "WriterResponse": {
+      "additionalProperties": false,
+      "description": "Untrusted candidate source and assertion metadata, never executable on parsing.",
+      "properties": {
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/AssertionBasis"
+          },
+          "title": "Assertions",
+          "type": "array"
+        },
+        "test_code": {
+          "minLength": 1,
+          "title": "Test Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "test_code",
+        "assertions"
+      ],
+      "title": "WriterResponse",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Selected function state with optional measured TF mutation evidence.",
+  "properties": {
+    "accepted_tests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Accepted Tests",
+      "type": "array"
+    },
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/AttemptRecord"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FunctionCoverage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "baseline_test_statuses": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Baseline Test Statuses",
+      "type": "object"
+    },
+    "context_artifact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Artifact"
+    },
+    "counters": {
+      "$ref": "#/$defs/Counters"
+    },
+    "feedback": {
+      "default": "",
+      "title": "Feedback",
+      "type": "string"
+    },
+    "function_id": {
+      "minLength": 1,
+      "title": "Function Id",
+      "type": "string"
+    },
+    "method": {
+      "default": "C",
+      "enum": [
+        "B",
+        "C",
+        "TF",
+        "TF-R"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "mutation_baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MutationSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "mutation_current": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MutationSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "mutation_error_seen": {
+      "default": false,
+      "title": "Mutation Error Seen",
+      "type": "boolean"
+    },
+    "mutation_status": {
+      "default": "unavailable",
+      "enum": [
+        "unavailable",
+        "measured"
+      ],
+      "title": "Mutation Status",
+      "type": "string"
+    },
+    "mutation_target": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mutation Target"
+    },
+    "network_calls": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Network Calls",
+      "type": "integer"
+    },
+    "phase": {
+      "default": "writer",
+      "title": "Phase",
+      "type": "string"
+    },
+    "plateau_cycles": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Plateau Cycles",
+      "type": "integer"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReasonCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "replay_hits": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Replay Hits",
+      "type": "integer"
+    },
+    "risk": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RankedRisk"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "run_prior_calls": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Run Prior Calls",
+      "type": "integer"
+    },
+    "run_prior_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Run Prior Tokens",
+      "type": "integer"
+    },
+    "sampled_attempt_tokens_estimated": {
+      "default": false,
+      "title": "Sampled Attempt Tokens Estimated",
+      "type": "boolean"
+    },
+    "schema_v": {
+      "const": 5,
+      "default": 5,
+      "title": "Schema V",
+      "type": "integer"
+    },
+    "source_bug_observations": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Source Bug Observations",
+      "type": "array"
+    },
+    "source_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FunctionStatus",
+      "default": "QUEUED"
+    },
+    "survivors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Survivors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "function_id",
+    "source_hash"
+  ],
+  "title": "FunctionState",
+  "type": "object"
+}

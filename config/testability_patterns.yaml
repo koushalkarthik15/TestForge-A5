@@ -1,0 +1,15 @@
+# Static heuristic: called import prefixes, never runtime service detection.
+call_prefixes:
+  - requests.
+  - httpx.
+  - urllib.request.
+  - http.client.
+  - socket.
+  - sqlite3.
+  - psycopg.
+  - psycopg2.
+  - sqlalchemy.
+  - pymongo.
+  - redis.
+  - boto3.
+  - subprocess.

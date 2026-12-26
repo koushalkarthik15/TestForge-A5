@@ -1,0 +1,10 @@
+- name: Isodate recorded demo
+  target: artifacts/repo-screening-2026-11-05/targets/isodate-prepared
+  cache: artifacts/isodate-approved-recordings-continuation-24000
+  config: artifacts/repo-screening-2026-11-05/isodate-approved-24000.yaml
+  output_root: artifacts/ui-risk-controls-2026-11-09/runs
+  function_ids:
+    - src/isodate/duration.py::Duration.totimedelta
+  provider: groq
+  model: openai/gpt-oss-120b
+  as_of: '2026-11-05T00:00:00+00:00'

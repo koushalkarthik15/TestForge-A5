@@ -1,0 +1,3 @@
+# Explicit shared per-method evaluation budget; global defaults are unchanged.
+max_total_tokens: 12000
+max_llm_calls: 12

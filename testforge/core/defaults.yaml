@@ -1,0 +1,39 @@
+churn_window_days: 180
+min_commits_for_churn: 20
+min_statements: 3
+context_token_cap: 6000
+max_attempts: 4
+validity_reruns: 3
+test_timeout_s: 30
+mutation_backend: cosmic-ray
+mutation_error_fraction: 0.10
+mutant_cap: 30
+mutant_timeout_floor_s: 5
+mutant_timeout_multiplier: 3
+tau: 0.70
+plateau_cycles: 2
+repetition_similarity: 0.95
+llm_temperature: 0.2
+sandbox_memory_mb: 1024
+sandbox_output_mb: 16
+top_n: 10
+llm_timeout_s: 45
+llm_max_output_tokens: 2048
+llm_json_retries: 1
+llm_transport_retries: 2
+llm_backoff_base_s: 2
+llm_backoff_cap_s: 30
+llm_seed: 0
+max_llm_calls: null
+max_total_tokens: null
+max_mutation_seconds: null
+
+preparation_timeout_s: 120
+preparation_download_mb: 256
+
+preparation_extras: []
+preparation_requirement_files: null
+
+preparation_unpack_mb: 512
+
+preparation_install_target: false

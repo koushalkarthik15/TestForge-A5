@@ -1,0 +1,42 @@
+{
+  "schema_v": 1,
+  "request": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "role": "writer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "You are TestForge's Writer. Return ONLY a JSON object, no fences or prose. Write one small pytest boundary test with at most three assertions. test_code must be one Python source STRING, never a list. Use the exact import path and only available fixtures. Do not change source or existing tests. Assertions need exact line numbers in test_code, declared basis (docstring/type_hint/call_site/none) and a short note. Do not invent a specification. Mark unsupported expected values with basis none. Avoid services and side effects. A source-bug suspicion is a hypothesis, not permission to change code.\n{\"$defs\": {\"AssertionBasis\": {\"additionalProperties\": false, \"description\": \"One assertion's declared source basis.\", \"properties\": {\"basis\": {\"enum\": [\"docstring\", \"type_hint\", \"call_site\", \"none\"], \"title\": \"Basis\", \"type\": \"string\"}, \"line\": {\"minimum\": 1, \"title\": \"Line\", \"type\": \"integer\"}, \"note\": {\"title\": \"Note\", \"type\": \"string\"}}, \"required\": [\"line\", \"basis\", \"note\"], \"title\": \"AssertionBasis\", \"type\": \"object\"}}, \"additionalProperties\": false, \"description\": \"Untrusted candidate source and assertion metadata, never executable on parsing.\", \"properties\": {\"assertions\": {\"items\": {\"$ref\": \"#/$defs/AssertionBasis\"}, \"title\": \"Assertions\", \"type\": \"array\"}, \"test_code\": {\"minLength\": 1, \"title\": \"Test Code\", \"type\": \"string\"}}, \"required\": [\"test_code\", \"assertions\"], \"title\": \"WriterResponse\", \"type\": \"object\"}\nFUNCTION SOURCE\ndef unit_price(amount: float, units: int) -> float:\n    \"Return price per unit; reject nonpositive quantities.\"\n    if units <= 0:\n        raise ValueError(\"units must be positive\")\n    result = amount / units\n    return round(result, 2)\n\nSIGNATURE\nunit_price(amount: float, units: int) -> float\nDOCSTRING\nReturn price per unit; reject nonpositive quantities.\n\nIMPORTS AND PATH\n\nImport path: demo.pricing.unit_price\nfrom demo.pricing import unit_price\n\nSTYLE EXAMPLE\ndef test_normalize_name():\n    assert text.normalize_name(' ALICE ') == 'alice'\nAVAILABLE FIXTURES\n"
+      }
+    ],
+    "parameters": {
+      "temperature": 0.2,
+      "max_tokens": 2048,
+      "seed": 0,
+      "reasoning_effort": "low"
+    },
+    "sample_index": 0
+  },
+  "provenance": "real-provider",
+  "response": {
+    "content": "{\"test_code\":\"def test_unit_price_boundary():\\n    import pytest\\n    from demo.pricing import unit_price\\n    with pytest.raises(ValueError) as exc:\\n        unit_price(100.0, 0)\\n    assert \\\"units must be positive\\\" in str(exc.value)\\n    with pytest.raises(ValueError):\\n        unit_price(50.0, -3)\",\"assertions\":[{\"line\":6,\"basis\":\"call_site\",\"note\":\"exception message contains expected text\"},{\"line\":8,\"basis\":\"call_site\",\"note\":\"negative units also raise ValueError\"}]}",
+    "model": "openai/gpt-oss-120b",
+    "input_tokens": 587,
+    "output_tokens": 394,
+    "estimated": false,
+    "latency_seconds": 1.2985886799997388,
+    "finish_reason": "stop",
+    "model_version": "fp_4200b3f836",
+    "cache_hit": false,
+    "network_calls": 1,
+    "transport_attempts": [
+      {
+        "retry": 0,
+        "status": 200,
+        "latency_seconds": 1.2985886799997388
+      }
+    ]
+  },
+  "integrity": "0a94d194c5fd1afdc2979444dacfe96c6dc95878b52e1cdb86b5f7c083d9c8f9"
+}

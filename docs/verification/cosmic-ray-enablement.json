@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "backend": "cosmic-ray",
+  "version": "8.7.0",
+  "image_id": "sha256:42c2a42233d72cbbf015bbbbab76e0eafa98c60780a67732193098ebf084d5ab",
+  "operator_policy_hash": "ad5e9454ed7e48340504830f7a0454d899a11d862473ebd521dc6f68308418f0",
+  "implementation_fingerprint": "4b23fc06baaf31718954dcf9da5ce10ccc1554b8194dc5c62363fca45b6e1d9f",
+  "contracts": {
+    "1": "passed",
+    "2": "passed",
+    "3": "passed",
+    "4": "passed",
+    "5": "passed",
+    "6": "passed",
+    "7": "passed",
+    "8": "passed"
+  },
+  "supplemental_contracts": {
+    "9": "passed",
+    "10": "passed",
+    "11": "passed"
+  },
+  "evidence": [
+    {
+      "path": "artifacts/r5-2026-11-11/discovery-fix/contracts.log",
+      "sha256": "456d1ceb8e4b7ad92a2c54478e24a7b9ec92ffae0b279420c80057a656681432"
+    },
+    {
+      "path": "artifacts/r5-2026-11-11/null-device-fix/scoped-verify.log",
+      "sha256": "478e7ef9379446266e569a46cd77da429699e93545df060a79667d9631432965"
+    },
+    {
+      "path": "artifacts/r5-2026-11-11/discovery-fix/demo-checkpoints/cosmic-ray/report.json",
+      "sha256": "0a1fbda82a927d59ff7e14d8f75b98a71857130b166667ba598c121814a600dd"
+    },
+    {
+      "path": "artifacts/r5-2026-11-11/discovery-fix/demo-checkpoints/cosmic-ray/original-hashes.json",
+      "sha256": "9f39afb82a8fbfd7e75bed490242be1bffd254c595bfe8727b043368009b7f20"
+    },
+    {
+      "path": "artifacts/r5-2026-11-11/canary-fix-native-focused.log",
+      "sha256": "2db0155e61d3015a81235fec14229d191092a51bb10cb63e5517bc199753ce7a"
+    },
+    {
+      "path": "artifacts/r5-2026-11-11/canary-fix-verify-final.log",
+      "sha256": "3f0a4c87a9205fea18852306def60f98c77c25f4558156a00aa1a46e2cdeb415"
+    }
+  ],
+  "verified_at": "2026-11-11T12:34:08.160942+00:00",
+  "previous_receipt": {
+    "path": "artifacts/r5-2026-11-11/canary-fix/previous-receipts/cosmic-ray-enablement.json",
+    "sha256": "98f787966d09a713d341b004cdad1135619d8d916d3a7c4342acbc0f00cf058a"
+  },
+  "maintenance_reason": "Import-time TESTFORGE_CANARY failure recognition; existing image reused",
+  "previous_image_id": "sha256:42c2a42233d72cbbf015bbbbab76e0eafa98c60780a67732193098ebf084d5ab"
+}

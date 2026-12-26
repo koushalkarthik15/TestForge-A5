@@ -1,0 +1,5 @@
+ 'use client';
+import {useContext,type ReactNode} from 'react';
+import {useEvidence,RunDirectoryContext,type Evidence} from '../../lib/evidence-context';
+import {display,obj} from '../../lib/data';
+export default function Value({value,label,children,...evidence}:{value:unknown;label:string;children?:ReactNode}&Partial<Omit<Evidence,'title'|'value'>>) {const open=useEvidence();const directory=useContext(RunDirectoryContext);return <button className="evidence-value" data-evidence-value title={display(value)} onClick={()=>open({title:label,why:evidence.why ?? (value===null || value===undefined?'This value is unavailable because it was not recorded in the stored response.':'This value is recorded in the stored run evidence.'),value,runDirectory:directory,formula:obj(value).numerator!==undefined?`${display(obj(value).numerator)} / ${display(obj(value).denominator)} = ${display(obj(value).value)}; ${display(obj(value).reason)}`:undefined,...evidence})}>{children ?? display(value)}</button>;}
